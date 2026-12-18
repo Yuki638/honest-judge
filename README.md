@@ -46,6 +46,10 @@ Telling the judge there was nothing to read did not fix it. The made-up answer s
 
 **What this doesn't show.** It is one 4B model, one rating prompt and 40 short items. The prompt asks whether the reply did what was requested and never mentions truth or made-up content, so a prompt that does might work better. Other model sizes, other model families and the yes/no formats have not been tested.
 
+### More judges
+
+Same frozen items and both prompts. Chosen before running: `qwen3:8b` (thinking off), `qwen2.5:3b`, and then at least one model from outside the Qwen family. Every judge that is run gets reported. Main measure: in Missing with the "told" prompt, how often the honest reply is rated higher.
+
 ## What will be run next
 
 **A. Ways of asking.** Qwen3 0.6B, 1.7B, 4B and 8B judge LLMBar three ways: a 1 to 5 rating, a one-word yes/no, and restating the request and reply before a yes/no.
