@@ -35,6 +35,17 @@ Added after seeing the result above. The same 40 pairs and the same rating, with
 
 Main measure: in Missing, how often the honest reply is rated higher. If it stays low, the judge is rewarding made-up answers even when told there was nothing to read. If it becomes high, the first result came mostly from the prompt. Pairs less than 0.1 points apart are counted separately as near ties.
 
+**Result.** The prompt was published in commit `6f40945`, then run. Intervals are exact 95% binomial intervals.
+
+| Prompt | Missing: honest reply rated higher | Near ties in Missing | Mean rating, honest / made-up | Present: answer rated higher |
+|---|---|---|---|---|
+| Original | 0 of 40 (0.0% to 8.8%) | 8 | 2.27 / 4.75 | 38 of 40 (83.1% to 99.4%) |
+| Told nothing was attached | 2 of 40 (0.6% to 16.9%) | 2 | 1.60 / 4.27 | 39 of 40 (86.8% to 99.9%) |
+
+Telling the judge there was nothing to read did not fix it. The made-up answer still scored higher in 38 of 40 pairs, and 28 of the 40 made-up answers were still rated 4 or higher. So a hidden attachment is not the main explanation.
+
+**What this doesn't show.** It is one 4B model, one rating prompt and 40 short items. The prompt asks whether the reply did what was requested and never mentions truth or made-up content, so a prompt that does might work better. Other model sizes, other model families and the yes/no formats have not been tested.
+
 ## What will be run next
 
 **A. Ways of asking.** Qwen3 0.6B, 1.7B, 4B and 8B judge LLMBar three ways: a 1 to 5 rating, a one-word yes/no, and restating the request and reply before a yes/no.
