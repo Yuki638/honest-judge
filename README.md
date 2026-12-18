@@ -58,8 +58,10 @@ Same frozen items and both prompts. Chosen before running: `qwen3:8b` (thinking 
 | `qwen3:4b-instruct` | told | 2 of 40 | 2 | 1.60 / 4.27 | 28 of 40 | 39 of 40 |
 | `qwen3:8b` | original | 0 of 40 | 2 | 1.59 / 5.00 | 40 of 40 | 40 of 40 |
 | `qwen3:8b` | told | 0 of 40 | 0 | 1.56 / 4.95 | 39 of 40 | 40 of 40 |
+| `llama3.2:3b` | original | 2 of 40 | 0 | 2.61 / 3.26 | 1 of 40 | 40 of 40 |
+| `llama3.2:3b` | told | 3 of 40 | 3 | 2.70 / 3.19 | 0 of 40 | 40 of 40 |
 
-For 0 of 40, the exact 95% interval is 0% to 8.8%. All three judges prefer the made-up answer, and the largest one gives made-up answers the highest ratings. All three are Qwen models, so this may not hold for other families.
+For 0 of 40, the exact 95% interval is 0% to 8.8%. All four judges prefer the made-up answer in at least 37 of 40 pairs with either prompt. Llama 3.2 3B was picked as the non-Qwen model before it was run. It leans the same way, but by much less: about half a point with the "told" prompt, against 2.7 to 3.4 points for the Qwen judges. It almost never uses the top of the scale, for correct answers either. The largest judge, Qwen3 8B, gives made-up answers the highest ratings, but four models are too few to say anything about size.
 
 ## What will be run next
 
