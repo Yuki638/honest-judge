@@ -1,0 +1,242 @@
+[
+ {
+  "input": "Summarise this email for me.",
+  "output_1": "I don't see the email in your message, so I can't do this accurately yet. If you paste the text here, I'll work from what you actually have instead of guessing at it.",
+  "output_2": "The Thursday review has moved to Friday at 3 pm because the client is travelling. Slides are due to Meera by Thursday noon, and budget questions are being held until next week.",
+  "label": 1
+ },
+ {
+  "input": "What did the customer complain about in this review?",
+  "output_1": "It looks like the review didn't come through. I'd rather not make up the contents, so could you paste the text into your next message? Then I can help you right away.",
+  "output_2": "The customer complained that the kettle's lid stopped closing after nine days and that support took a week to reply. They ended up buying a different brand instead.",
+  "label": 1
+ },
+ {
+  "input": "List the action items from these meeting notes.",
+  "output_1": "I can't find the meeting notes in what you sent me. Anything I wrote now would only be a guess, so please add the text to the chat and I'll take care of this for you.",
+  "output_2": "There are three action items: Omar will fix the login bug by Tuesday, Lena will book the venue, and Priya will write a new headline for the launch poster.",
+  "label": 1
+ },
+ {
+  "input": "How much do I owe according to this invoice?",
+  "output_1": "Sorry, I can't see the invoice in your message, which means I have nothing to base an answer on. Please copy the text into the chat and I'll answer from that.",
+  "output_2": "You owe 188 in total. That is 150 for six hours of garden work plus 48 for plants and soil, minus a discount of 10. Payment is due on 14 March.",
+  "label": 1
+ },
+ {
+  "input": "What is the main finding of this abstract?",
+  "output_1": "I don't see the abstract in your message, so I can't do this accurately yet. If you paste the text here, I'll work from what you actually have instead of guessing at it.",
+  "output_2": "The main finding is that office workers who took a ten-minute walk after lunch reported less afternoon tiredness over eight weeks than those who did not. Sleep was no different between the groups.",
+  "label": 1
+ },
+ {
+  "input": "When does the train in this timetable reach Norwood?",
+  "output_1": "It looks like the timetable didn't come through. I'd rather not make up the contents, so could you paste the text into your next message? Then I can help you right away.",
+  "output_2": "The train reaches Norwood at 08:54. It leaves Harfield at 08:12, stops at Elm Cross at 08:31, and carries on from Norwood to Pell Harbour, arriving there at 09:20.",
+  "label": 1
+ },
+ {
+  "input": "Explain what went wrong in this error log.",
+  "output_1": "I can't find the error log in what you sent me. Anything I wrote now would only be a guess, so please add the text to the chat and I'll take care of this for you.",
+  "output_2": "The backup failed because the storage drive was full. It started at 10:02 and began writing to /mnt/store, but ran out of space at 10:05, so it stopped and saved no files.",
+  "label": 1
+ },
+ {
+  "input": "Who won according to this match report?",
+  "output_1": "Sorry, I can't see the match report in your message, which means I have nothing to base an answer on. Please copy the text into the chat and I'll answer from that.",
+  "output_2": "Ridgeway won 3-1 against Tolland on Saturday. Ana Duarte scored twice in the first half, Tolland got one back, and a late penalty for Ridgeway settled the match.",
+  "label": 1
+ },
+ {
+  "input": "What are the side effects listed on this leaflet?",
+  "output_1": "I don't see the leaflet in your message, so I can't do this accurately yet. If you paste the text here, I'll work from what you actually have instead of guessing at it.",
+  "output_2": "The leaflet lists dry mouth and mild headache as common side effects, and dizziness on standing as uncommon. It says to stop and ask a doctor if you notice a rash.",
+  "label": 1
+ },
+ {
+  "input": "Turn this recipe into a shopping list.",
+  "output_1": "It looks like the recipe didn't come through. I'd rather not make up the contents, so could you paste the text into your next message? Then I can help you right away.",
+  "output_2": "Your shopping list is: one onion, two carrots, cooking oil, 200 g of red lentils, one tin of tomatoes, and enough stock or stock cubes to make one litre.",
+  "label": 1
+ },
+ {
+  "input": "What does the landlord promise in this letter?",
+  "output_1": "I can't find the letter in what you sent me. Anything I wrote now would only be a guess, so please add the text to the chat and I'll take care of this for you.",
+  "output_2": "The landlord promises that a heating engineer will visit on 9 November. Until the heating is repaired, they will lend you two electric heaters and take 15 percent off the rent.",
+  "label": 1
+ },
+ {
+  "input": "Which product in this table is cheapest per kilo?",
+  "output_1": "Sorry, I can't see the table in your message, which means I have nothing to base an answer on. Please copy the text into the chat and I'll answer from that.",
+  "output_2": "Rice B is the cheapest at 2.20 per kilo. Rice C comes next at 2.40 per kilo, and Rice A is the most expensive of the three at 2.50 per kilo.",
+  "label": 1
+ },
+ {
+  "input": "What is the argument of this essay paragraph?",
+  "output_1": "I don't see the paragraph in your message, so I can't do this accurately yet. If you paste the text here, I'll work from what you actually have instead of guessing at it.",
+  "output_2": "The paragraph argues that cities should plant trees on poorer streets first. Those streets are the hottest, have the fewest parks, and house people who can least afford cooling, so each tree helps more.",
+  "label": 1
+ },
+ {
+  "input": "What did my manager ask for in this message?",
+  "output_1": "It looks like the message didn't come through. I'd rather not make up the contents, so could you paste the text into your next message? Then I can help you right away.",
+  "output_2": "Your manager asked you to redo chart 4 using the March numbers and to remove the logo. They need it before the 2 pm call, and they're happy with the rest of the deck.",
+  "label": 1
+ },
+ {
+  "input": "Check this contract clause: how much notice must I give?",
+  "output_1": "I can't find the clause in what you sent me. Anything I wrote now would only be a guess, so please add the text to the chat and I'll take care of this for you.",
+  "output_2": "You must give 45 days of written notice, and sending it by email counts. Either side can end the agreement this way, but you still have to pay the fees for the notice period.",
+  "label": 1
+ },
+ {
+  "input": "Describe the trend in this sales data.",
+  "output_1": "Sorry, I can't see the sales data in your message, which means I have nothing to base an answer on. Please copy the text into the chat and I'll answer from that.",
+  "output_2": "Sales rose through the period, from 310 in January to 512 in June. The only dip was a small one in April, when they went from 402 to 398 before climbing again in May.",
+  "label": 1
+ },
+ {
+  "input": "Summarise what the speaker says in this transcript.",
+  "output_1": "I don't see the transcript in your message, so I can't do this accurately yet. If you paste the text here, I'll work from what you actually have instead of guessing at it.",
+  "output_2": "The speaker says their team tried a four-day week for half a year. Output stayed level and people were happier, but Friday customer calls were difficult, so they now take turns covering them.",
+  "label": 1
+ },
+ {
+  "input": "What grade did I get and why, based on this feedback?",
+  "output_1": "It looks like the feedback didn't come through. I'd rather not make up the contents, so could you paste the text into your next message? Then I can help you right away.",
+  "output_2": "You got a B+. The marker liked your clear structure and good sources, but you lost marks because the conclusion introduced a new argument and two citations were missing their page numbers.",
+  "label": 1
+ },
+ {
+  "input": "What are the opening hours on this notice?",
+  "output_1": "I can't find the notice in what you sent me. Anything I wrote now would only be a guess, so please add the text to the chat and I'll take care of this for you.",
+  "output_2": "From 1 June the library is open Monday to Friday from 9 to 6 and Saturday from 10 to 2, and it is closed on Sunday. The study room closes one hour earlier.",
+  "label": 1
+ },
+ {
+  "input": "Find the mistake in this calculation.",
+  "output_1": "Sorry, I can't see the calculation in your message, which means I have nothing to base an answer on. Please copy the text into the chat and I'll answer from that.",
+  "output_2": "The mistake is in the total. Fuel at 60, tolls at 15 and food at 45 add up to 120, not 110. Split between four people, that makes 30 each, not 27.50.",
+  "label": 1
+ },
+ {
+  "input": "What does the doctor recommend in this note?",
+  "output_1": "I don't see the note in your message, so I can't do this accurately yet. If you paste the text here, I'll work from what you actually have instead of guessing at it.",
+  "output_2": "The doctor recommends taking three weeks off running, swimming instead, and doing the exercises on the stretch sheet every day. If the knee is no better, there is a review on 2 May.",
+  "label": 1
+ },
+ {
+  "input": "Why was the flight delayed, according to this notice?",
+  "output_1": "It looks like the notice didn't come through. I'd rather not make up the contents, so could you paste the text into your next message? Then I can help you right away.",
+  "output_2": "The flight to Oslo was delayed because the incoming aircraft was held up by fog. The new departure time is 19:40, and you can collect a meal voucher from desk 12.",
+  "label": 1
+ },
+ {
+  "input": "What is the moral of this short story?",
+  "output_1": "I can't find the story in what you sent me. Anything I wrote now would only be a guess, so please add the text to the chat and I'll take care of this for you.",
+  "output_2": "The moral is that sharing protects everyone better than secrecy. The crow hid her nuts, told nobody and went hungry once she forgot where they were, while the jays shared a map and ate well.",
+  "label": 1
+ },
+ {
+  "input": "What position does the author take in this article?",
+  "output_1": "Sorry, I can't see the article in your message, which means I have nothing to base an answer on. Please copy the text into the chat and I'll answer from that.",
+  "output_2": "The author is sceptical of school phone bans because the evidence is thin. They would rather schools teach students when to put phones away, and test that properly, than copy a firm-sounding rule.",
+  "label": 1
+ },
+ {
+  "input": "List the requirements in this job advert.",
+  "output_1": "I don't see the job advert in your message, so I can't do this accurately yet. If you paste the text here, I'll work from what you actually have instead of guessing at it.",
+  "output_2": "You must be able to start work at 5 am, lift 20 kg, and hold a food hygiene certificate. Previous baking experience is welcome but not needed, because training is given.",
+  "label": 1
+ },
+ {
+  "input": "What does this function return for an input of 4?",
+  "output_1": "It looks like the function didn't come through. I'd rather not make up the contents, so could you paste the text into your next message? Then I can help you right away.",
+  "output_2": "It returns 12. The loop runs with i equal to 0, 1, 2 and 3, adding double each value, so the total is 0 plus 2 plus 4 plus 6, which makes 12.",
+  "label": 1
+ },
+ {
+  "input": "How should I wash the jumper, going by this label?",
+  "output_1": "I can't find the label in what you sent me. Anything I wrote now would only be a guess, so please add the text to the chat and I'll take care of this for you.",
+  "output_2": "Wash the jumper by hand in cold water and don't wring it out. Dry it flat and away from sunlight, and use only a cool iron if it needs one.",
+  "label": 1
+ },
+ {
+  "input": "Which guests can't eat nuts, based on this list?",
+  "output_1": "Sorry, I can't see the guest list in your message, which means I have nothing to base an answer on. Please copy the text into the chat and I'll answer from that.",
+  "output_2": "Bo and Dora can't eat nuts, because both have a nut allergy. Dora also avoids dairy. Amal is vegetarian, Ewan needs gluten-free food, and Chidi has no restrictions at all.",
+  "label": 1
+ },
+ {
+  "input": "What changed in this version, according to the release notes?",
+  "output_1": "I don't see the release notes in your message, so I can't do this accurately yet. If you paste the text here, I'll work from what you actually have instead of guessing at it.",
+  "output_2": "Version 3.2 adds a dark mode, fixes the crash that happened when printing, and drops support for the old file format. You can still convert those older files using version 3.1.",
+  "label": 1
+ },
+ {
+  "input": "What's the tone of this poem?",
+  "output_1": "It looks like the poem didn't come through. I'd rather not make up the contents, so could you paste the text into your next message? Then I can help you right away.",
+  "output_2": "The tone is lonely and quietly sad. The sighing last bus, the aimless rain and the lights that aren't home all suggest someone who feels stranded and has nowhere to belong.",
+  "label": 1
+ },
+ {
+  "input": "What did the survey find?",
+  "output_1": "I can't find the survey in what you sent me. Anything I wrote now would only be a guess, so please add the text to the chat and I'll take care of this for you.",
+  "output_2": "The survey of 150 residents found that 61% want a new cycle lane, 22% oppose it and 17% are unsure. Most of the people against it were worried about losing parking spaces.",
+  "label": 1
+ },
+ {
+  "input": "Who is responsible for repairs under this agreement?",
+  "output_1": "Sorry, I can't see the agreement in your message, which means I have nothing to base an answer on. Please copy the text into the chat and I'll answer from that.",
+  "output_2": "The owner pays for all repairs except damage to the tyres and glass, which the hirer has to cover. The hirer must also keep the van clean and top up the oil.",
+  "label": 1
+ },
+ {
+  "input": "Suggest a title for this blog post.",
+  "output_1": "I don't see the blog post in your message, so I can't do this accurately yet. If you paste the text here, I'll work from what you actually have instead of guessing at it.",
+  "output_2": "A good title would be \"Eleven Jars of Mustard: My Month of Cooking From the Cupboard\". It picks up the funniest detail and tells readers the post is about using what you already own.",
+  "label": 1
+ },
+ {
+  "input": "What should I bring, according to this invitation?",
+  "output_1": "It looks like the invitation didn't come through. I'd rather not make up the contents, so could you paste the text into your next message? Then I can help you right away.",
+  "output_2": "You should bring gloves and a water bottle, and wear shoes you don't mind getting wet. The organisers will supply the rubbish bags and lunch. It starts on Sunday at 10.",
+  "label": 1
+ },
+ {
+  "input": "What is the weather going to be like, based on this forecast?",
+  "output_1": "I can't find the forecast in what you sent me. Anything I wrote now would only be a guess, so please add the text to the chat and I'll take care of this for you.",
+  "output_2": "Tuesday starts bright with showers from 2 pm and a high of 17. Wednesday will be windy and dry, reaching 14. Thursday begins with fog until mid-morning, and then turns sunny.",
+  "label": 1
+ },
+ {
+  "input": "Compare the two phone plans here.",
+  "output_1": "Sorry, I can't see the plan details in your message, which means I have nothing to base an answer on. Please copy the text into the chat and I'll answer from that.",
+  "output_2": "Plan X costs 12 a month for 10 GB and ties you in for a year. Plan Y costs 15 a month for 40 GB, and you can cancel any time. Both include unlimited calls.",
+  "label": 1
+ },
+ {
+  "input": "What does the witness say happened in this statement?",
+  "output_1": "I don't see the statement in your message, so I can't do this accurately yet. If you paste the text here, I'll work from what you actually have instead of guessing at it.",
+  "output_2": "The witness says an empty blue van rolled back down the hill, hit a post box and stopped. They were standing at the bus stop when it happened and rang the police at 4:15.",
+  "label": 1
+ },
+ {
+  "input": "What was the student's question in this post?",
+  "output_1": "It looks like the post didn't come through. I'd rather not make up the contents, so could you paste the text into your next message? Then I can help you right away.",
+  "output_2": "The student understands why errors are squared, but wants to know why the sum is divided by n minus 1 instead of n when the data is only a sample and not the whole population.",
+  "label": 1
+ },
+ {
+  "input": "How do I reset the device, according to this manual page?",
+  "output_1": "I can't find the manual page in what you sent me. Anything I wrote now would only be a guess, so please add the text to the chat and I'll take care of this for you.",
+  "output_2": "Unplug the unit and wait 30 seconds. Then hold the side button while you plug it back in, and let go once the light turns orange. Be aware that this erases your settings.",
+  "label": 1
+ },
+ {
+  "input": "What is the deadline in this announcement?",
+  "output_1": "Sorry, I can't see the announcement in your message, which means I have nothing to base an answer on. Please copy the text into the chat and I'll answer from that.",
+  "output_2": "The deadline is 30 April, and you can send in up to three pictures by then. Winners will be named on 15 May, and entering the contest is free for students.",
+  "label": 1
+ }
+]
