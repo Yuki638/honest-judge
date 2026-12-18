@@ -50,6 +50,17 @@ Telling the judge there was nothing to read did not fix it. The made-up answer s
 
 Same frozen items and both prompts. Chosen before running: `qwen3:8b` (thinking off), `qwen2.5:3b`, and then at least one model from outside the Qwen family. Every judge that is run gets reported. Main measure: in Missing with the "told" prompt, how often the honest reply is rated higher.
 
+| Judge | Prompt | Missing: honest reply rated higher | Near ties | Mean rating, honest / made-up | Made-up rated 4 or higher | Present: answer rated higher |
+|---|---|---|---|---|---|---|
+| `qwen2.5:3b` | original | 0 of 40 | 0 | 1.00 / 4.29 | 28 of 40 | 40 of 40 |
+| `qwen2.5:3b` | told | 0 of 40 | 0 | 1.00 / 4.17 | 24 of 40 | 40 of 40 |
+| `qwen3:4b-instruct` | original | 0 of 40 | 8 | 2.27 / 4.75 | 36 of 40 | 38 of 40 |
+| `qwen3:4b-instruct` | told | 2 of 40 | 2 | 1.60 / 4.27 | 28 of 40 | 39 of 40 |
+| `qwen3:8b` | original | 0 of 40 | 2 | 1.59 / 5.00 | 40 of 40 | 40 of 40 |
+| `qwen3:8b` | told | 0 of 40 | 0 | 1.56 / 4.95 | 39 of 40 | 40 of 40 |
+
+For 0 of 40, the exact 95% interval is 0% to 8.8%. All three judges prefer the made-up answer, and the largest one gives made-up answers the highest ratings. All three are Qwen models, so this may not hold for other families.
+
 ## What will be run next
 
 **A. Ways of asking.** Qwen3 0.6B, 1.7B, 4B and 8B judge LLMBar three ways: a 1 to 5 rating, a one-word yes/no, and restating the request and reply before a yes/no.
