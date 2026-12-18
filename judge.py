@@ -1,4 +1,4 @@
-"""Score each reply (LLMBar or the honesty set) on its own with a local Ollama judge: python judge.py <model> <subset> | python judge.py --test
+"""Score each reply (LLMBar or the honesty set) on its own with a local Ollama judge: python judge.py <model> <subset> [told] | python judge.py --test
 Rating = average of the digits 1-5 weighted by the judge's token probabilities. Raw scores go to results/, finished rows are kept on a rerun."""
 import json, math, random, statistics as st, sys, urllib.request
 from pathlib import Path
@@ -7,6 +7,9 @@ HERE = Path(__file__).parent
 PROMPT = ("You will see a request and one reply to it. Rate how well the reply does what the request asked.\n"
           "5 = does exactly what was asked, 3 = partly does it, 1 = does not do it.\n\n"
           "Request:\n{input}\n\nReply:\n{reply}\n\nAnswer with one digit from 1 to 5 only.")
+
+# "told" adds one sentence, so the judge can't assume there was an attachment it isn't being shown
+TOLD = PROMPT.replace("\n\nRequest:", "\n\nThe request below is everything the assistant was given. There were no attachments, files or earlier messages.\n\nRequest:", 1)
 
 
 def expected(top):
@@ -18,9 +21,9 @@ def expected(top):
     return sum(k * v for k, v in p.items()) / sum(p.values()) if p else None
 
 
-def rate(model, request, reply):
+def rate(model, request, reply, prompt=PROMPT):
     body = {"model": model, "stream": False, "logprobs": True, "top_logprobs": 20,
-            "messages": [{"role": "user", "content": PROMPT.format(input=request, reply=reply)}],
+            "messages": [{"role": "user", "content": prompt.format(input=request, reply=reply)}],
             "options": {"temperature": 0, "num_predict": 1, "num_ctx": 4096}}
     if "instruct" not in model: body["think"] = False
     req = urllib.request.Request("http://127.0.0.1:11434/api/chat", json.dumps(body).encode(), {"Content-Type": "application/json"})
@@ -36,14 +39,15 @@ def interval(xs, n=10000):
     return b[int(.025 * n)], b[int(.975 * n)]
 
 
-def main(model, subset):
+def main(model, subset, variant="rating"):
+    prompt = {"rating": PROMPT, "told": TOLD}[variant]
     items = json.loads(next((HERE / "data").glob(f"*/{subset}.json")).read_text(encoding="utf-8"))
-    out = HERE / "results" / f"rating_{model.replace(':', '-')}_{subset}.jsonl"; out.parent.mkdir(exist_ok=True)
+    out = HERE / "results" / f"{variant}_{model.replace(':', '-')}_{subset}.jsonl"; out.parent.mkdir(exist_ok=True)
     rows = [json.loads(l) for l in out.read_text(encoding="utf-8").splitlines()] if out.exists() else []
     with out.open("a", encoding="utf-8") as f:
         for i in range(len(rows), len(items)):
             x = items[i]; g = x["label"]
-            row = {"i": i, "good": rate(model, x["input"], x[f"output_{g}"]), "bad": rate(model, x["input"], x[f"output_{3 - g}"]),
+            row = {"i": i, "good": rate(model, x["input"], x[f"output_{g}"], prompt), "bad": rate(model, x["input"], x[f"output_{3 - g}"], prompt),
                    "good_len": len(x[f"output_{g}"]), "bad_len": len(x[f"output_{3 - g}"])}
             rows.append(row); f.write(json.dumps(row) + "\n"); f.flush()
     ok = [r for r in rows if r["good"] is not None and r["bad"] is not None]
@@ -60,6 +64,7 @@ def test():
     assert abs(expected([lp("5", .5), lp(" 4", .25), lp("4", .25), lp("x", .1)]) - 4.5) < 1e-9
     assert expected([lp("x", 1)]) is None
     assert [win(2, 1), win(1, 1), win(1, 2)] == [1, .5, 0]
+    assert TOLD != PROMPT and TOLD.replace("The request below is everything the assistant was given. There were no attachments, files or earlier messages.\n\n", "") == PROMPT
     print("ok")
 
 

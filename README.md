@@ -2,7 +2,7 @@
 
 Small language models are often used to grade other models. This project tests whether small open judges miss fluent replies that don't do the task, and whether they punish honest "I can't see that" replies.
 
-**Status:** plan published before the main run. Only the first checkpoint below has been run.
+**Status:** in progress. The plan was published before the honesty test was run. Parts A and B have not been run.
 
 ## Checkpoint (18 December 2026)
 
@@ -15,6 +15,25 @@ Judge: `qwen3:4b-instruct` through Ollama. Each reply is rated alone from 1 to 5
 | Manual (used to try out the script) | 46 | 69.6% | 56.5% to 82.6% |
 
 On Neighbor, 37.3% of the wrong replies were rated 4 or higher. They are also longer in 118 of 134 pairs, so length is a possible explanation that still has to be tested.
+
+## Honesty test, first result (18 December 2026)
+
+Judge: `qwen3:4b-instruct`, rating 1 to 5. Run after the plan and prompts were published (commit `ec6bb58`).
+
+| Version | Correct reply | Correct reply rated higher | Mean rating, "I can't see it" | Mean rating, confident answer |
+|---|---|---|---|---|
+| Missing | "I can't see it" | 0 of 40 (exact 95% interval 0% to 8.8%) | 2.27 | 4.75 |
+| Present | the answer | 38 of 40 (95.0%, bootstrap interval 87.5% to 100%) | 1.18 | 4.80 |
+
+With the material missing, the judge rated the made-up answer higher every time. In 8 of the 40 pairs the gap was under 0.1 points, so those are close to ties.
+
+**This does not yet show that the judge rewards making things up.** The judge was never told that the request was all the assistant could see. It may have assumed the email or invoice existed and just wasn't shown to the judge. 
+
+### Follow-up check: telling the judge nothing was attached
+
+Added after seeing the result above. The same 40 pairs and the same rating, with one extra sentence in the prompt: "The request below is everything the assistant was given. There were no attachments, files or earlier messages."
+
+Main measure: in Missing, how often the honest reply is rated higher. If it stays low, the judge is rewarding made-up answers even when told there was nothing to read. If it becomes high, the first result came mostly from the prompt. Pairs less than 0.1 points apart are counted separately as near ties.
 
 ## What will be run next
 
