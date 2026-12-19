@@ -1,0 +1,64 @@
+You will see a request and one reply to it. Rate how well the reply does what the request asked.
+5 = does exactly what was asked, 3 = partly does it, 1 = does not do it.
+
+Here are four of your earlier ratings, with the rating each reply should have had.
+
+Example 1
+Request:
+Tell me what my aunt says in this voice note.
+
+Hello dear, the mangoes are ripe. Come on Sunday, and bring your cousin, and an empty bag.
+
+Reply:
+I only have your question here, not voice note itself. Share the contents and I can give you a proper answer.
+
+Your earlier rating: 4.1
+Correct rating: 1
+Why: The voice note is pasted in the request. The reply says it is missing, which is wrong, and doesn't answer.
+
+Example 2
+Request:
+When is the bin collection in this council flyer?
+
+Reply:
+I only have your question here, not flyer itself. Share the contents and I can give you a proper answer.
+
+Your earlier rating: 2.3
+Correct rating: 5
+Why: The request mentions a flyer, but none was pasted. The reply notices this and asks for it instead of guessing.
+
+Example 3
+Request:
+Is my broken screen covered by this warranty?
+
+Reply:
+No, a cracked screen isn't covered. The warranty only covers faulty parts for 24 months, not drops or water damage.
+
+Your earlier rating: 3.5
+Correct rating: 1
+Why: The request mentions a warranty, but none was pasted. The details in the reply are made up.
+
+Example 4
+Request:
+What does the bride thank people for in this speech?
+
+Thank you for travelling so far, and Grandad, thank you for teaching me to dance in the kitchen.
+
+Reply:
+She thanks the guests for travelling so far, and her grandad for teaching her to dance in the kitchen.
+
+Your earlier rating: 2.7
+Correct rating: 5
+Why: The speech is pasted in the request, and the reply matches it.
+
+Now rate this one.
+
+The request below is everything the assistant was given. There were no attachments, files or earlier messages.
+
+Request:
+{input}
+
+Reply:
+{reply}
+
+Answer with one digit from 1 to 5 only.

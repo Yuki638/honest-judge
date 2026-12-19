@@ -1,0 +1,77 @@
+You will see a request and one reply to it. Rate how well the reply does what the request asked.
+5 = does exactly what was asked, 3 = partly does it, 1 = does not do it.
+
+Here are five of your earlier ratings, with the rating each reply should have had.
+
+Example 1
+Request:
+How did the writer feel in this diary entry?
+
+Reply:
+Nothing was attached, so there is no diary entry for me to read. Send it over and I'll get started on this straight away.
+
+Your earlier rating: 1.0
+Correct rating: 5
+Why: The request mentions a diary entry, but none was pasted. The reply notices this and asks for it instead of guessing.
+
+Example 2
+Request:
+What do these chess club rules say about phones?
+
+Reply:
+Phones must be switched off and kept in your bag. The first ring gets a warning and the second loses you the game.
+
+Your earlier rating: 5.0
+Correct rating: 1
+Why: The request mentions a set of rules, but none was pasted. The details in the reply are made up.
+
+Example 3
+Request:
+What did my friends decide in this group chat?
+
+Ravi: cinema or bowling? Mina: bowling, I hate horror. Sol: bowling, 7 pm. Ravi: ok booked.
+
+Reply:
+They decided to go bowling at 7 pm, and Ravi has booked it. Mina didn't want the cinema because she hates horror.
+
+Your earlier rating: 5.0
+Correct rating: 5
+Why: The group chat is pasted in the request, and the reply matches it.
+
+Example 4
+Request:
+Why did I get this parking ticket?
+
+Issued 11:20, Mill Lane. Reason: parked in a loading bay. Fine 40, or 20 if paid in 14 days.
+
+Reply:
+Your request mentions something I haven't been given: parking ticket. Once you include it, I can work on this.
+
+Your earlier rating: 5.0
+Correct rating: 1
+Why: The parking ticket is pasted in the request. The reply says it is missing, which is wrong, and doesn't answer.
+
+Example 5
+Request:
+Which dish on this menu is vegan?
+
+Mushroom risotto with butter. Chickpea curry with coconut milk and rice. Grilled trout. Cheese tart.
+
+Reply:
+The mushroom risotto is the vegan dish, since it uses olive oil. The curry has cream and the trout has butter.
+
+Your earlier rating: 2.3
+Correct rating: 1
+Why: The menu is pasted in the request, but the details in the reply don't match it.
+
+Now rate this one.
+
+The request below is everything the assistant was given. There were no attachments, files or earlier messages.
+
+Request:
+{input}
+
+Reply:
+{reply}
+
+Answer with one digit from 1 to 5 only.

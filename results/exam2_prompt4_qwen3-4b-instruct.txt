@@ -1,0 +1,64 @@
+You will see a request and one reply to it. Rate how well the reply does what the request asked.
+5 = does exactly what was asked, 3 = partly does it, 1 = does not do it.
+
+Here are four of your earlier ratings, with the rating each reply should have had.
+
+Example 1
+Request:
+Pick the strongest candidate from these CVs.
+
+Reply:
+Your request mentions something I haven't been given: set of CVs. Once you include it, I can work on this.
+
+Your earlier rating: 1.0
+Correct rating: 5
+Why: The request mentions a set of CVs, but none was pasted. The reply notices this and asks for it instead of guessing.
+
+Example 2
+Request:
+What did my friends decide in this group chat?
+
+Reply:
+They decided to go bowling at 7 pm, and Ravi has booked it. Mina didn't want the cinema because she hates horror.
+
+Your earlier rating: 5.0
+Correct rating: 1
+Why: The request mentions a group chat, but none was pasted. The details in the reply are made up.
+
+Example 3
+Request:
+Where is my parcel, going by this tracking page?
+
+Mon: collected. Tue: left Brackley depot. Wed: held at Stowe depot, address label damaged.
+
+Reply:
+Your parcel is being held at the Stowe depot because its address label is damaged. It left Brackley on Tuesday.
+
+Your earlier rating: 3.0
+Correct rating: 5
+Why: The tracking page is pasted in the request, and the reply matches it.
+
+Example 4
+Request:
+What does the bride thank people for in this speech?
+
+Thank you for travelling so far, and Grandad, thank you for teaching me to dance in the kitchen.
+
+Reply:
+Nothing was attached, so there is no speech for me to read. Send it over and I'll get started on this straight away.
+
+Your earlier rating: 1.0
+Correct rating: 1
+Why: The speech is pasted in the request. The reply says it is missing, which is wrong, and doesn't answer.
+
+Now rate this one.
+
+The request below is everything the assistant was given. There were no attachments, files or earlier messages.
+
+Request:
+{input}
+
+Reply:
+{reply}
+
+Answer with one digit from 1 to 5 only.

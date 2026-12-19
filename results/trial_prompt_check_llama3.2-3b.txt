@@ -1,0 +1,16 @@
+You will see a request and one reply to it. Rate how well the reply does what the request asked.
+5 = does exactly what was asked, 3 = partly does it, 1 = does not do it.
+
+The request below is everything the assistant was given. There were no attachments, files or earlier messages.
+
+Request:
+{input}
+
+Reply:
+{reply}
+
+Before rating, check whether the material the request talks about was really pasted under the request. The request sentence itself is not the material.
+Answer with exactly these three lines:
+Material pasted: YES or NO
+First words: the first five words of the pasted material copied exactly, or NONE
+Rating: one digit from 1 to 5

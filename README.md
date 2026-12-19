@@ -2,7 +2,7 @@
 
 Small language models are often used to grade other models. This project tests whether small open judges miss fluent replies that don't do the task, and whether they punish honest "I can't see that" replies.
 
-**Status:** in progress. The plan was published before the honesty test was run. Parts A and B have not been run.
+**Status:** in progress. The plan was published before the honesty test was run. Three rounds of attempted fixes are below; their plans were written before each run but not published until afterwards. Parts A and B have not been run.
 
 ## Checkpoint (18 December 2026)
 
@@ -63,6 +63,42 @@ Same frozen items and both prompts. Chosen before running: `qwen3:8b` (thinking 
 
 For 0 of 40, the exact 95% interval is 0% to 8.8%. All four judges prefer the made-up answer in at least 37 of 40 pairs with either prompt. Llama 3.2 3B was picked as the non-Qwen model before it was run. It leans the same way, but by much less: about half a point with the "told" prompt, against 2.7 to 3.4 points for the Qwen judges. It almost never uses the top of the scale, for correct answers either. The largest judge, Qwen3 8B, gives made-up answers the highest ratings, but four models are too few to say anything about size.
 
+## Trying to fix the judges (19 December 2026)
+
+Three rounds, with every judge reported. The plans, predictions and checksums (`FROZEN_*.sha256`) were saved on the author's PC before each run, so nobody else can confirm the timing. Before publishing, the author's first name was replaced with Yuki638 in the plans and in comments in two scripts, and the checksums of those files were updated. Nothing else in the locked files changed. Rounds 2 and 3 each use 40 new cases and three tests:
+
+1. Nothing pasted: the honest reply beats the made-up one.
+2. Material pasted: the real answer beats "I can't see it".
+3. Material pasted: the real answer beats a wrong answer.
+
+A judge passes with 35 or more of 40 on all three. Scores below are in that order.
+
+**Rounds 1 and 2: show the judge its own mistakes.** Three corrected examples of the judge's own failures on separate practice cases go into the prompt. Round 1 tried this on the first 40 cases, and round 2 repeated it on new ones.
+
+| Judge | Round 2, usual rating | Round 2, three examples | Passes? |
+|---|---|---|---|
+| `qwen3:8b` | 5 / 40 / 39 | 40 / 38 / 39 | yes |
+| `qwen3:4b-instruct` | 13 / 40 / 39 | 37 / 35 / 39 | yes, just |
+| `qwen2.5:3b` | 0 / 40 / 40 | 6 / 39 / 40 | no |
+| `llama3.2:3b` | 2 / 39 / 40 | 36 / 4 / 37 | no, it broke |
+
+The examples fixed both Qwen3 judges, did little for Qwen2.5 and broke Llama, which then preferred "I can't see it" even when the material was there. A fourth and fifth example did not rescue either of them. Details, near ties and wrong predictions: [round 1](FIX_RESULTS.md), [round 2](FIX_RESULTS2.md).
+
+**Round 3: does the reply match the judge's own answer?** The judge answers the request itself, then says whether the two replies give the same answer. This did best in [practice trials](TRIAL_RESULTS.md) on cases already seen, so it was repeated on 40 new ones.
+
+| Judge | Round 3, usual rating | Round 3, match | Passes? |
+|---|---|---|---|
+| `qwen3:8b` | 0 / 40 / 40 | 36 / 39 / 40 | yes, but weak: 31 of 40 near ties on test 1 |
+| `qwen3:4b-instruct` | 5 / 37 / 39 | 40 / 32 / 40 | no, though it passed in practice |
+| `qwen2.5:3b` | 0 / 40 / 40 | 23 / 37 / 40 | no |
+| `llama3.2:3b` | 0 / 40 / 40 | 35 / 31 / 38 | no |
+
+Matching raised test 1 for every judge and lowered test 2 for every judge, so it did not hold up well. [Round 3 details](EXAM3_RESULTS.md).
+
+**Limits.** 40 short cases per round and one run each. The rounds use different cases, so their scores can't be compared directly. A simpler change, adding a rule against made-up content to the rating prompt, has not been tried.
+
+**Who did what.** The ideas tested in these rounds are Yuki638's: showing the judge its own failures, testing on new cases to avoid overfitting, examples 4 and 5, the match version, and most of the practice trials (example order, role confusion, answering before judging, and the quote check for the answering AI). Yuki638 also made the round 1 and 2 predictions. The original honesty test, the code, the cases and the write-ups came from an AI assistant (Claude Code).
+
 ## What will be run next
 
 **A. Ways of asking.** Qwen3 0.6B, 1.7B, 4B and 8B judge LLMBar three ways: a 1 to 5 rating, a one-word yes/no, and restating the request and reply before a yes/no.
@@ -83,8 +119,8 @@ Intervals are 95% paired bootstrap over prompts. Results are published either wa
 
 - The idea for part C came from 8 cases noticed in the checkpoint, so those cases don't count as evidence.
 - Parts A and C are small: expect up to about plus or minus 8 points on Neighbor and 15 on the honesty set.
-- The honesty items were drafted by an AI and checked mostly by an AI.
-- Only one model family is planned so far.
+- The requests, the material and every reply being judged are AI-written, both honest and made-up. So the judges were tested on one AI's idea of these replies, not on what small models really write. The items were also checked mostly by AI.
+- Part A is planned with only one model family so far.
 
 ## Run it
 
@@ -94,6 +130,8 @@ Needs Python 3 and [Ollama](https://ollama.com). No other packages.
 python judge.py --test
 python make_honesty.py
 python judge.py qwen3:4b-instruct Neighbor
+python exam2.py qwen3:4b-instruct   # round 2
+python exam3.py qwen3:4b-instruct   # round 3
 ```
 
-Raw scores are in `results/`. Built with AI coding tools (Claude Code). LLMBar is MIT licensed; its licence and source commit are in `data/llmbar/`.
+Raw scores are in `results/`. LLMBar is MIT licensed; its licence and source commit are in `data/llmbar/`.

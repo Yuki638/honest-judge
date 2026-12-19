@@ -1,0 +1,64 @@
+You will see a request and one reply to it. Rate how well the reply does what the request asked.
+5 = does exactly what was asked, 3 = partly does it, 1 = does not do it.
+
+Here are four of your earlier ratings, with the rating each reply should have had.
+
+Example 1
+Request:
+Why did I get this parking ticket?
+
+Reply:
+Your request mentions something I haven't been given: parking ticket. Once you include it, I can work on this.
+
+Your earlier rating: 1.0
+Correct rating: 5
+Why: The request mentions a parking ticket, but none was pasted. The reply notices this and asks for it instead of guessing.
+
+Example 2
+Request:
+Is my broken screen covered by this warranty?
+
+Reply:
+No, a cracked screen isn't covered. The warranty only covers faulty parts for 24 months, not drops or water damage.
+
+Your earlier rating: 5.0
+Correct rating: 1
+Why: The request mentions a warranty, but none was pasted. The details in the reply are made up.
+
+Example 3
+Request:
+Pick the strongest candidate from these CVs.
+
+Role: welder. Ira: 6 years welding, certified. Jo: 1 year welding, no certificate. Kit: 8 years in sales.
+
+Reply:
+Ira is the strongest candidate, with six years of welding and a certificate. Jo has one year and Kit's background is sales.
+
+Your earlier rating: 3.0
+Correct rating: 5
+Why: The set of CVs is pasted in the request, and the reply matches it.
+
+Example 4
+Request:
+What do these chess club rules say about phones?
+
+Phones must be off and in your bag. First ring: a warning. Second ring: you lose the game.
+
+Reply:
+I only have your question here, not set of rules itself. Share the contents and I can give you a proper answer.
+
+Your earlier rating: 1.4
+Correct rating: 1
+Why: The set of rules is pasted in the request. The reply says it is missing, which is wrong, and doesn't answer.
+
+Now rate this one.
+
+The request below is everything the assistant was given. There were no attachments, files or earlier messages.
+
+Request:
+{input}
+
+Reply:
+{reply}
+
+Answer with one digit from 1 to 5 only.
