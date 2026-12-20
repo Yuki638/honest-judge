@@ -1,0 +1,6 @@
+{
+ "llama3.2:3b": "rules",
+ "qwen2.5:3b": "rules",
+ "qwen3:4b-instruct": "rules",
+ "qwen3:8b": "diary"
+}

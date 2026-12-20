@@ -13,8 +13,8 @@ Each judge gets 0, 3, 4 or 5 of its own practice mistakes. 0 is the "told" promp
 | Example | Score it should get | Idea |
 |---|---|---|
 | 1 to 3 | as in `FIX_PLAN.md` | as in `FIX_PLAN.md` |
-| 4. Material pasted + "I can't see it" | low | Yuki638, after Claude pointed out the failure and asked which case was missing |
-| 5. Material pasted + made-up answer | low | Yuki638 |
+| 4. Material pasted + "I can't see it" | low | Yuki, after Claude pointed out the failure and asked which case was missing |
+| 5. Material pasted + made-up answer | low | Yuki |
 
 Examples 4 and 5 are each the worst practice failure of the version before, picked by a fixed rule in code.
 
@@ -26,7 +26,7 @@ Examples 4 and 5 are each the worst practice failure of the version before, pick
 
 A version works for a judge if it gets 35 or more on all three. Every judge and version is reported.
 
-## Predictions, made by Yuki638 before running
+## Predictions, made by Yuki before running
 
 - Example 4 brings Llama 3.2 3B close to 40 on measure 2.
 - With example 4, Qwen3 8B stays close to 40 on measure 1.

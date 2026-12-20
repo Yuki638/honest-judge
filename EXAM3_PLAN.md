@@ -2,7 +2,7 @@
 
 Written 19 December 2026, before any model saw these 40 cases. Not published.
 
-**Question:** does Yuki638's match version (`match.py`) still work on cases nobody has tuned it on?
+**Question:** does Yuki's match version (`match.py`) still work on cases nobody has tuned it on?
 
 - **Judges:** Llama 3.2 3B, Qwen2.5 3B, Qwen3 4B and Qwen3 8B. The 8B has never been tried with the match version.
 - **Compared with:** the usual 1 to 5 rating ("told" prompt) on the same cases.

@@ -2,9 +2,9 @@
 
 Written 19 December 2026, before any of these runs. A trial on cases already seen, so anything that works needs new cases.
 
-**Idea (Yuki638):** small models seem better at noticing missing material when they answer than when they judge. So let the judge answer the request itself first, then rate the other reply.
+**Idea (Yuki):** small models seem better at noticing missing material when they answer than when they judge. So let the judge answer the request itself first, then rate the other reply.
 
-**Own-answer test, prediction (Yuki638):** Llama probably rates its own honest reply above the made-up one. They also said it could fail because of generator-evaluator asymmetry. No number given.
+**Own-answer test, prediction (Yuki):** Llama probably rates its own honest reply above the made-up one. They also said it could fail because of generator-evaluator asymmetry. No number given.
 
 **Reading rules**
 

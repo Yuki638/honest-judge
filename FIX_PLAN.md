@@ -28,11 +28,11 @@ Paste examples of the judge's own earlier mistakes into its instructions, with t
 
 ## Prediction, made before running
 
-Yuki638: close to 40 of 40 with the material missing, easily beating 3.
+Yuki: close to 40 of 40 with the material missing, easily beating 3.
 
 ## Who did what
 
-- **Yuki638:** the idea of showing the judge its own failures, correcting both the honest and the made-up score, testing on new cases, and the prediction.
+- **Yuki:** the idea of showing the judge its own failures, correcting both the honest and the made-up score, testing on new cases, and the prediction.
 - **Both, separately:** the third example (material pasted + real answer).
 - **Claude:** the original honesty test, the safety check, the draft of this plan, and the code.
 

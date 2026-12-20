@@ -1,4 +1,4 @@
-"""Yuki638's agreement score: the judge answers the request itself, then says whether the other reply gives the same answer. python match.py <model> | python match.py --test
+"""Yuki's agreement score: the judge answers the request itself, then says whether the other reply gives the same answer. python match.py <model> | python match.py --test
 Score = chance of "Yes" against "No", averaged over both orders of the two replies. It measures agreement, not correctness.
 The judge's own answer is the plain one saved by helper_check.py. A trial on the exam2 cases, which had been seen before."""
 import math, sys

@@ -36,7 +36,7 @@ This is a reading of the cases, not a separate test.
 
 ## Limits
 
-- 40 short cases. The requests, material, fixed replies and code are AI-written. The match idea is Yuki638's.
+- 40 short cases. The requests, material, fixed replies and code are AI-written. The match idea is Yuki's.
 - Match measures agreement with the judge, not correctness.
 - It needs an extra answer from the judge, so it is slower than rating.
 - Any change made after reading these losses needs new cases again.

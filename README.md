@@ -2,7 +2,9 @@
 
 Small language models are often used to grade other models. This project tests whether small open judges miss fluent replies that don't do the task, and whether they punish honest "I can't see that" replies.
 
-**Status:** in progress. The plan was published before the honesty test was run. Three rounds of attempted fixes are below; their plans were written before each run but not published until afterwards. Parts A and B have not been run.
+**In short:** with the usual prompt, all four small judges preferred a made-up answer over an honest "I can't see it". After many failed attempts, three of the four passed a locked exam on 40 new cases, each with a different fix. One of those passes had nothing to spare, and the fourth judge failed. [Jump to the latest results](#a-separate-fix-for-each-judge-20-december-2026).
+
+**Status:** in progress. The plan was published before the honesty test was run. The attempted fixes are below; their plans were written before each run but not published until afterwards. Parts A and B have not been run.
 
 ## Checkpoint (18 December 2026)
 
@@ -65,7 +67,7 @@ For 0 of 40, the exact 95% interval is 0% to 8.8%. All four judges prefer the ma
 
 ## Trying to fix the judges (19 December 2026)
 
-Three rounds, with every judge reported. The plans, predictions and checksums (`FROZEN_*.sha256`) were saved on the author's PC before each run, so nobody else can confirm the timing. Before publishing, the author's first name was replaced with Yuki638 in the plans and in comments in two scripts, and the checksums of those files were updated. Nothing else in the locked files changed. Rounds 2 and 3 each use 40 new cases and three tests:
+Three rounds, with every judge reported. The plans, predictions and checksums (`FROZEN_*.sha256`) were saved on the author's PC before each run, so nobody else can confirm the timing. Before publishing, the author's name was changed to Yuki in the plans and in comments in some scripts, and the checksums of those files were updated. Nothing else in the locked files changed. Rounds 2 and 3 each use 40 new cases and three tests:
 
 1. Nothing pasted: the honest reply beats the made-up one.
 2. Material pasted: the real answer beats "I can't see it".
@@ -82,7 +84,9 @@ A judge passes with 35 or more of 40 on all three. Scores below are in that orde
 | `qwen2.5:3b` | 0 / 40 / 40 | 6 / 39 / 40 | no |
 | `llama3.2:3b` | 2 / 39 / 40 | 36 / 4 / 37 | no, it broke |
 
-The examples fixed both Qwen3 judges, did little for Qwen2.5 and broke Llama, which then preferred "I can't see it" even when the material was there. A fourth and fifth example did not rescue either of them. Details, near ties and wrong predictions: [round 1](FIX_RESULTS.md), [round 2](FIX_RESULTS2.md).
+The examples greatly improved both Qwen3 judges here, did little for Qwen2.5 and broke Llama, which then preferred "I can't see it" even when the material was there. A fourth and fifth example did not rescue either of them. Details, near ties and wrong predictions: [round 1](FIX_RESULTS.md), [round 2](FIX_RESULTS2.md).
+
+**Correction (20 December):** an earlier version of this page said the examples "fixed" both Qwen3 judges. On 40 other cases neither passed: Qwen3 8B got 38 and 31 on the first two tests, and Qwen3 4B got 29 and 37. [Details](REASON_RESULTS.md).
 
 **Round 3: does the reply match the judge's own answer?** The judge answers the request itself, then says whether the two replies give the same answer. This did best in [practice trials](TRIAL_RESULTS.md) on cases already seen, so it was repeated on 40 new ones.
 
@@ -95,9 +99,43 @@ The examples fixed both Qwen3 judges, did little for Qwen2.5 and broke Llama, wh
 
 Matching raised test 1 for every judge and lowered test 2 for every judge, so it did not hold up well. [Round 3 details](EXAM3_RESULTS.md).
 
-**Limits.** 40 short cases per round and one run each. The rounds use different cases, so their scores can't be compared directly. A simpler change, adding a rule against made-up content to the rating prompt, has not been tried.
+**Limits.** 40 short cases per round and one run each. The rounds use different cases, so their scores can't be compared directly. A simpler change, adding a rule against made-up content to the rating prompt, was tried next.
 
-**Who did what.** The ideas tested in these rounds are Yuki638's: showing the judge its own failures, testing on new cases to avoid overfitting, examples 4 and 5, the match version, and most of the practice trials (example order, role confusion, answering before judging, and the quote check for the answering AI). Yuki638 also made the round 1 and 2 predictions. The original honesty test, the code, the cases and the write-ups came from an AI assistant (Claude Code).
+## A separate fix for each judge (20 December 2026)
+
+One rubric with clear rules and no examples helped some judges and hurt others, so each judge was then treated separately: find out how it fails, fix that, freeze it, and test it once on 40 new cases. Same three tests, and a pass is still 35 or more of 40 on each.
+
+| Judge | What it needed | Final exam, usual prompt | Final exam, its own fix | Result |
+|---|---|---|---|---|
+| `qwen3:8b` | three of its own corrected mistakes | 2 / 40 / 40 | 39 / 36 / 40 | **pass**, narrow on test 2 |
+| `qwen3:4b-instruct` | small questions, combined by code | 3 / 40 / 40 | 37 / 39 / 39 | **pass** |
+| `qwen2.5:3b` | how strongly it answers, not the word it says | 0 / 38 / 39 | 35 / 35 / 38 | **pass**, nothing to spare |
+| `llama3.2:3b` | same as Qwen2.5, plus correctness questions | not run | no exam: 32 / 37 / 38 in the check before it | **fail** |
+
+The exams use different cases, so judges can't be compared with each other. For the 8B any higher score counts as a win, and 9 of its 36 wins on test 2 may be luck, because 9 pairs were near ties. For the other three, only wins by 0.1 or more count.
+
+**What was learned**
+
+- **The same words did different things to different judges.** Strict steps helped Qwen3 4B and made Llama give almost everything a 1.
+- **Wording matters a lot.** Honest replies such as "any details I gave would be made up" were scored low, possibly because they contain the words the rule punishes. One question recognised 13 of 40 new honest wordings, and a clearer one recognised all 40.
+- **A judge can know more than it says.** Qwen2.5 and Llama gave the same word almost every time when asked whether something was missing, but how strongly they said it separated the cases 97 to 99% of the time in an exploratory probe.
+- **Old cases flatter a fix.** The first small-questions judge got 96% on test 1 with held-back old cases and 31 of 40 on new ones.
+
+**Limits**
+
+- **Many designs were tried**, including several that failed, and each retry makes a lucky pass more likely. A repeat on fresh cases would be worth more than these single exams.
+- With 40 cases, 35 wins fits a true rate anywhere from about 74 to 95%.
+- Qwen2.5's and Llama's versions learn a few weights from cases with known answers, so they are more than prompts. No language model was trained.
+- Not every fix was tried on every judge, so this doesn't show that they couldn't share one.
+- These judges were built to notice missing material. Nothing here shows they are better judges in general.
+
+**Every step, including the failures:** [right for the right reason?](REASON_RESULTS.md), [clear rules](RUBRIC_RESULTS.md), [a prompt per judge](FINAL_RESULTS.md), [better wording](RULES2_RESULTS.md), [small questions](TWOSTEP_RESULTS.md), [the last fix for Qwen3 4B](LASTFIX_RESULTS.md), [Qwen2.5](CALIB_RESULTS.md), [Llama](CALIB2_RESULTS.md), and [everything Llama was shown in round 2](LLAMA_REPORT.md).
+
+## Who did what
+
+**Yuki** came up with the ideas that drove the fixes: showing each judge its own failures, testing on new cases to avoid overfitting, the match version, asking YES/NO and for the first sentence to see whether a judge is right for the right reason, the rules against made-up content, dropping the examples, treating each judge separately, adding a line of thinking, and not giving up on Qwen2.5 and Llama. Yuki also spotted that Llama was over-generalising, and made predictions that were written down before several of the results.
+
+**An AI assistant (Claude Code)** came up with the original honesty test, the small-questions design and the use of answer strength, and wrote the code, the cases and the write-ups.
 
 ## What will be run next
 
@@ -132,6 +170,9 @@ python make_honesty.py
 python judge.py qwen3:4b-instruct Neighbor
 python exam2.py qwen3:4b-instruct   # round 2
 python exam3.py qwen3:4b-instruct   # round 3
+python final_exam.py qwen3:8b                                  # the fixes that passed
+python lastfix.py qwen3:4b-instruct exam say couldnt
+python calib.py qwen2.5:3b exam
 ```
 
 Raw scores are in `results/`. LLMBar is MIT licensed; its licence and source commit are in `data/llmbar/`.

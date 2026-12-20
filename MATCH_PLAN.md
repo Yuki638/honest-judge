@@ -2,7 +2,7 @@
 
 Written 19 December 2026, after a two-line check that the script works and before the full run. A trial on cases already seen.
 
-**Idea (Yuki638):** the judge answers the request itself, then the other reply scores high if it matches the judge's own answer.
+**Idea (Yuki):** the judge answers the request itself, then the other reply scores high if it matches the judge's own answer.
 
 - The score is the chance of "Yes" to "Do both replies give the same answer?", averaged over both orders, so reply order can't decide it.
 - It works for a judge if it gets 35 or more of 40 on all three tests, the same bar as before.

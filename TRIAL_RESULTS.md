@@ -41,7 +41,7 @@ With the material pasted and the check in the system message, the quote was real
 
 ## Who did what
 
-- **Yuki638:** the quote check for the answering AI, thinking first, showing the check to an unchanged judge, the order, role-confusion and asymmetry ideas, answering before judging, and the match version.
+- **Yuki:** the quote check for the answering AI, thinking first, showing the check to an unchanged judge, the order, role-confusion and asymmetry ideas, answering before judging, and the match version.
 - **AI assistant:** the own-answer test, the code, all cases and fixed replies, the analysis and this write-up.
 
 ## Known slip

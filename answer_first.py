@@ -1,4 +1,4 @@
-"""Yuki638's idea: let the judge answer the request itself, then grade, so it has already noticed whether the material is there. python answer_first.py <model>
+"""Yuki's idea: let the judge answer the request itself, then grade, so it has already noticed whether the material is there. python answer_first.py <model>
 The judge's own answer is the plain one saved by helper_check.py. It is shown as the judge's earlier chat turn, then the other reply is rated.
 Predictions and reading rules were fixed before running: see ANSWER_FIRST_PLAN.md."""
 import sys

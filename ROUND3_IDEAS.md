@@ -2,7 +2,7 @@
 
 These were early ideas. The round 3 that was run tested the match version instead (`EXAM3_RESULTS.md`).
 
-Written 19 December 2026, while round 2 was still running and before its results were seen. Both ideas are Yuki638's; the notes on limits are AI-written. Nothing here has been tested.
+Written 19 December 2026, while round 2 was still running and before its results were seen. Both ideas are Yuki's; the notes on limits are AI-written. Nothing here has been tested.
 
 ## 1. Is the low score for the right reason?
 
